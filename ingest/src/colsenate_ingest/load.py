@@ -66,7 +66,7 @@ def _person(conn: Connection, person: Person, fetched_at: dt.datetime) -> None:
            ON CONFLICT (id) DO UPDATE
            SET first_names = excluded.first_names, last_names = excluded.last_names,
                photo_path = coalesce(excluded.photo_path, legislators.photo_path),
-               fetched_at = excluded.fetched_at""",
+               fetched_at = greatest(excluded.fetched_at, legislators.fetched_at)""",
         (
             person.id,
             person.nombres.strip(),

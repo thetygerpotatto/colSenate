@@ -47,6 +47,13 @@ def test_loading_twice_changes_nothing(conn, fixture):
     assert snapshot(conn) == first
 
 
+def test_older_page_does_not_backdate_a_legislator(conn, fixture):
+    bill = BillPage.model_validate(fixture("bill_withdrawn")).data
+    load_bill(conn, bill, NOW)
+    load_bill(conn, bill, NOW - dt.timedelta(hours=1))
+    assert conn.execute("SELECT fetched_at FROM legislators").fetchone() == (NOW,)
+
+
 def test_removed_events_disappear(conn, fixture):
     page = fixture("bill_withdrawn")
     load_bill(conn, BillPage.model_validate(page).data, NOW)
