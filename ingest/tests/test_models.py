@@ -9,6 +9,7 @@ from colsenate_ingest.models import BillPage, LegislatorPage, clean_html, plain_
 def test_enacted_bill(fixture):
     bill = BillPage.model_validate(fixture("bill_law")).data
     assert bill.numero_camara == "118/22"
+    assert bill.official_title.endswith("y se dictan otras disposiciones.")
     assert bill.law_number == "Ley 2277 de 2022"
     assert bill.enactment.fecha == dt.date(2022, 12, 13)
     assert [a.persona.apellidos for a in bill.outside_authors] == ["Ocampo Gaviria"]

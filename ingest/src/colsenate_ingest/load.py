@@ -110,7 +110,7 @@ def load_bill(conn: Connection, bill: Bill, fetched_at: dt.datetime) -> None:
         "origin_chamber": CHAMBERS[bill.corporacion_id] if bill.corporacion_id else None,
         "number_camara": blank_to_none(bill.numero_camara),
         "number_senado": blank_to_none(bill.numero_senado),
-        "title": bill.titulo.strip(),
+        "title": bill.official_title,
         "alias": blank_to_none(bill.alias),
         "summary_html": summary,
         "summary_text": plain_text(summary),

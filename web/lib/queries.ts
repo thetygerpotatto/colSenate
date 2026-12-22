@@ -169,10 +169,16 @@ export async function findLegislators(filters: { q?: string; chamber?: Chamber; 
     WHERE m.term_id = (SELECT max(term_id) FROM memberships)
       ${filters.chamber ? sql`AND m.chamber = ${filters.chamber}` : sql``}
       ${filters.party ? sql`AND m.party_id = ${filters.party}` : sql``}
-      ${words.map(
-        (word) => sql`AND strpos(lower(public.unaccent(l.first_names || ' ' || l.last_names)),
-          lower(public.unaccent(${word}))) > 0`,
-      )}
+      ${
+        // postgres.js cannot splice an empty list of fragments.
+        words.length
+          ? words.map(
+              (word) => sql`AND strpos(
+                lower(public.unaccent(l.first_names || ' ' || l.last_names)),
+                lower(public.unaccent(${word}))) > 0`,
+            )
+          : sql``
+      }
     ORDER BY public.unaccent(l.last_names), public.unaccent(l.first_names)`;
 }
 

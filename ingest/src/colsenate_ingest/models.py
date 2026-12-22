@@ -138,6 +138,12 @@ class Bill(Model):
     events: list[StatusEvent] = Field(alias="proyecto_ley_estado")
 
     @property
+    def official_title(self) -> str:
+        """The source appends its own short name in brackets: "... [Reforma tributaria]"."""
+        title, alias = self.titulo.strip(), (self.alias or "").strip()
+        return title.removesuffix(f"[{alias}]").strip() or title
+
+    @property
     def ordered_events(self) -> list[StatusEvent]:
         """Most recent first. Ties keep the source's order; undated events go last."""
         return sorted(self.events, key=lambda e: e.fecha or dt.date.min, reverse=True)
