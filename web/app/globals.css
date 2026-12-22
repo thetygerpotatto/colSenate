@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --paper: light-dark(#f6f7f9, #10151f);
+  --surface: light-dark(#ffffff, #181f2c);
+  --ink: light-dark(#142036, #e8ecf3);
+  --muted: light-dark(#55617a, #a3aec2);
+  --line: light-dark(#d5dae3, #303a4d);
+  --control: light-dark(#7a869c, #7886a0);
+  --link: light-dark(#1d4fa8, #8fb6ff);
+  --law: light-dark(#0b6640, #6fd3a2);
+  --law-wash: light-dark(#dff3e8, #143527);
+  --active: light-dark(#1d4fa8, #a9c6ff);
+  --active-wash: light-dark(#e4ecfa, #1c2f52);
+  --ended-wash: light-dark(#e9ecf1, #2a3242);
+  --flag: #f5c518;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-link: var(--link);
+  --color-law: var(--law);
+  --color-law-wash: var(--law-wash);
+  --color-active: var(--active);
+  --color-active-wash: var(--active-wash);
+  --color-ended-wash: var(--ended-wash);
+  --color-flag: var(--flag);
+  --font-sans: var(--font-archivo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.prose p + p,
+.prose ul,
+.prose ol {
+  margin-top: 0.75rem;
+}
+.prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
 }
