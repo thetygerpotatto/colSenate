@@ -49,8 +49,28 @@ Las pruebas de `ingest` crean y borran una base de datos temporal en el servidor
 
 ## Producción
 
-- `DATABASE_URL` (obligatoria): conexión a PostgreSQL.
-- `CONTACT_URL`: enlace para reportar errores, visible en Metodología.
+El sitio cabe en los planes gratuitos de [Neon](https://neon.com) (PostgreSQL), [Vercel](https://vercel.com)
+(web) y GitHub Actions (carga diaria). Vercel Hobby es solo para uso no comercial.
+
+1. **Neon**: crea un proyecto en AWS us-east-1, la región más cercana a las funciones de Vercel.
+   Copia las dos conexiones: la directa y la *pooled* (su servidor contiene `-pooler`).
+2. **GitHub**: en *Settings → Secrets and variables → Actions*, crea el secreto `DATABASE_URL` con la
+   conexión directa. Al llegar a `main`, `.github/workflows/ingest.yml` carga los datos cada día a
+   las 5:17 a. m. de Bogotá. Para la primera carga, ejecútalo a mano en *Actions → Ingest*.
+3. **Vercel**: importa el repositorio con `web` como *Root Directory* y define las variables:
+   - `DATABASE_URL` (obligatoria): la conexión *pooled*.
+   - `CONTACT_URL`: enlace para reportar errores, visible en Metodología.
+
+**Antes de tener la autorización de la fuente**, define `DATABASE_URL` solo para el entorno *Preview*:
+producción mostrará un error en vez de datos. Comprueba que *Deployment Protection* esté activa para
+que las vistas previas pidan iniciar sesión. Para publicar, agrega la variable a *Production* y
+vuelve a desplegar.
+
+Las consultas se guardan en caché hasta 6 horas (`web/lib/cached.ts`), así que los datos nuevos
+pueden tardar ese tiempo en aparecer. En desarrollo no hay caché.
+
+GitHub desactiva las tareas programadas de un repositorio público tras 60 días sin actividad;
+se reactivan en la pestaña *Actions*.
 
 ## Fuente de los datos
 
