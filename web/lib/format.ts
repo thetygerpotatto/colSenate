@@ -16,7 +16,7 @@ const timeFormat = new Intl.DateTimeFormat("es-CO", {
 const numberFormat = new Intl.NumberFormat("es-CO");
 
 export const formatDate = (isoDate: string) => dateFormat.format(new Date(`${isoDate}T00:00:00Z`));
-export const formatDateTime = (value: Date) => timeFormat.format(value);
+export const formatDateTime = (isoTime: string) => timeFormat.format(new Date(isoTime));
 export const formatNumber = (value: number) => numberFormat.format(value);
 export const plural = (count: number, one: string, many: string) =>
   `${formatNumber(count)} ${count === 1 ? one : many}`;

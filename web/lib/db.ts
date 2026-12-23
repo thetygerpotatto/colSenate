@@ -11,7 +11,8 @@ const globalForDb = globalThis as unknown as { sql?: postgres.Sql };
 
 function connect() {
   if (!url) throw new Error("DATABASE_URL is not set");
-  return postgres(url, { max: 10 });
+  // Unnamed statements work through a transaction pooler such as Neon's.
+  return postgres(url, { max: 5, idle_timeout: 20, prepare: false });
 }
 
 /** One pool per process, kept across hot reloads and opened on first use. */
